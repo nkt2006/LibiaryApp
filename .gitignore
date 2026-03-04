@@ -1,0 +1,65 @@
+## Игнорировать результаты сборки
+bin/
+obj/
+
+## Игнорировать файлы пользовательских настроек
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Игнорировать кэш Visual Studio
+.vs/
+.idea/
+
+## Игнорировать временные файлы
+*.tmp
+*.temp
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+## Игнорировать кэш NuGet
+packages/
+*.nupkg
+project.lock.json
+project.assets.json
+
+## Игнорировать базы данных SQLite (чтобы случайно не закоммитить)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+## Игнорировать платформенные папки (они генерируются)
+Platforms/Android/assets/
+Platforms/iOS/Resources/
+
+## Игнорировать файлы отладки
+*.vscode/
+*.vsconfig
+*.swp
+*.swo
+
+## Игнорировать локальные настройки IDE
+.vscode/
+.idea/
+*.DotSettings.user
+
+## Игнорировать загружаемые пакеты MAUI
+~/.nuget/
+~/.dotnet/
+
+## Игнорировать Xcode user data (если открываешь проект в Xcode)
+*.xcuserdata
+*.xcscmblueprint
+*.xccheckout
+
+## Игнорировать файлы, создаваемые dotnet watch
+**/Properties/launchSettings.json
+
+## Игнорировать логи и метрики
+*.DiagnosticLog
+*.binlog

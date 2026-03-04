@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LibraryApp.Views.GenresPage"
+             Title="Жанры">
+    <Grid RowDefinitions="*,Auto" Padding="10" RowSpacing="10">
+        <CollectionView x:Name="GenresCollectionView"
+                        SelectionMode="Single"
+                        SelectionChanged="OnGenreSelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeThickness="1" Stroke="#CCCCCC" Padding="10" Margin="0,0,0,5">
+                        <VerticalStackLayout Spacing="3">
+                            <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="16"/>
+                            <Label Text="{Binding Description}" TextColor="Gray"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <HorizontalStackLayout Grid.Row="1" Spacing="10" HorizontalOptions="Center">
+            <Button Text="➕ Добавить" Clicked="OnAddGenre"/>
+            <Button Text="✏️ Редактировать" Clicked="OnEditGenre"/>
+            <Button Text="🗑️ Удалить" Clicked="OnDeleteGenre"/>
+            <Button Text="Назад" Clicked="OnBack"/>
+        </HorizontalStackLayout>
+    </Grid>
+</ContentPage>

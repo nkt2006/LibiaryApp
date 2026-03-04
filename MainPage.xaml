@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LibraryApp.MainPage"
+             Title="Библиотека книг">
+
+        <Grid RowDefinitions="Auto,*,Auto"
+              Padding="10"
+              RowSpacing="10">
+
+                <!-- Панель фильтрации -->
+                <VerticalStackLayout Grid.Row="0"
+                                     Spacing="5">
+                        <Label Text="Фильтры"
+                               FontAttributes="Bold"/>
+                        <HorizontalStackLayout Spacing="10">
+                                <Picker x:Name="GenreFilter"
+                                        Title="Жанр"
+                                        WidthRequest="150"
+                                        SelectedIndexChanged="OnFilterChanged"/>
+                                <Picker x:Name="AuthorFilter"
+                                        Title="Автор"
+                                        WidthRequest="150"
+                                        SelectedIndexChanged="OnFilterChanged"/>
+                                <Entry x:Name="SearchEntry"
+                                       Placeholder="Поиск по названию"
+                                       WidthRequest="200"
+                                       TextChanged="OnSearchTextChanged"/>
+                                <Button Text="Сбросить"
+                                        Clicked="OnResetFilter"/>
+                        </HorizontalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- Список книг -->
+                <CollectionView x:Name="BooksCollectionView"
+                                Grid.Row="1"
+                                SelectionMode="Single"
+                                SelectionChanged="OnBookSelected">
+                        <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                        <Border StrokeThickness="1"
+                                                Stroke="#CCCCCC"
+                                                Padding="10"
+                                                Margin="0,0,0,5">
+                                                <VerticalStackLayout Spacing="3">
+                                                        <!-- Название книги -->
+                                                        <Label Text="{Binding Title}"
+                                                               FontAttributes="Bold"
+                                                               FontSize="16"/>
+
+                                                        <!-- ВСЕ АВТОРЫ (через запятую) -->
+                                                        <Label Text="{Binding AuthorsDisplay}"
+                                                               TextColor="Gray"/>
+
+                                                        <!-- Год и количество (в одной строке) -->
+                                                        <HorizontalStackLayout Spacing="20">
+                                                                <!-- ВСЕ ЖАНРЫ (через запятую) -->
+                                                                <Label Text="{Binding GenresDisplay}"
+                                                                       TextColor="Blue"/>
+
+                                                                <Label Text="{Binding PublishYear, StringFormat='Год: {0}'}"/>
+                                                                <Label Text="{Binding QuantityInStock, StringFormat='В наличии: {0}'}"/>
+                                                        </HorizontalStackLayout>
+                                                </VerticalStackLayout>
+                                        </Border>
+                                </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Кнопки действий -->
+                <HorizontalStackLayout Grid.Row="2"
+                                       Spacing="10"
+                                       HorizontalOptions="Center">
+                        <Button Text="➕ Добавить книгу"
+                                Clicked="OnAddBook"/>
+                        <Button Text="✏️ Редактировать"
+                                Clicked="OnEditBook"/>
+                        <Button Text="🗑️ Удалить"
+                                Clicked="OnDeleteBook"/>
+                        <Button Text="👤 Авторы"
+                                Clicked="OnManageAuthors"/>
+                        <Button Text="🏷️ Жанры"
+                                Clicked="OnManageGenres"/>
+                </HorizontalStackLayout>
+        </Grid>
+</ContentPage>

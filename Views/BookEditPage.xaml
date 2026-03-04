@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LibraryApp.Views.BookEditPage"
+             Title="{Binding PageTitle}">
+
+       <ScrollView Padding="20">
+              <VerticalStackLayout Spacing="10">
+                     <!-- Название -->
+                     <Entry Placeholder="Название"
+                                   Text="{Binding Book.Title}"/>
+
+                     <!-- Год издания (nullable) -->
+                     <Entry Placeholder="Год издания"
+                            Keyboard="Numeric"
+                            Text="{Binding Book.PublishYear}"
+                            PlaceholderColor="Gray"/>
+
+                     <!-- ISBN -->
+                     <Entry Placeholder="ISBN"
+                                   Text="{Binding Book.ISBN}"/>
+
+                     <!-- Количество (nullable) -->
+                     <Entry Placeholder="Количество в наличии"
+                            Keyboard="Numeric"
+                            Text="{Binding Book.QuantityInStock}"
+                            PlaceholderColor="Gray"/>
+
+                     <!-- Выбор авторов -->
+                     <Label Text="Авторы:"
+                                   FontAttributes="Bold"
+                                   Margin="0,10,0,5"/>
+                     <CollectionView x:Name="AuthorsCollectionView"
+                                     HeightRequest="200"
+                                     ItemsSource="{Binding AllAuthors}">
+                            <CollectionView.ItemTemplate>
+                                   <DataTemplate>
+                                          <HorizontalStackLayout Spacing="10"
+                                                        Padding="5">
+                                                 <CheckBox IsChecked="{Binding IsSelected}"/>
+                                                 <Label Text="{Binding Item.FullName}"
+                                                               VerticalOptions="Center"/>
+                                          </HorizontalStackLayout>
+                                   </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                     </CollectionView>
+
+                     <!-- Выбор жанров -->
+                     <Label Text="Жанры:"
+                                   FontAttributes="Bold"
+                                   Margin="0,10,0,5"/>
+                     <CollectionView x:Name="GenresCollectionView"
+                                     HeightRequest="200"
+                                     ItemsSource="{Binding AllGenres}">
+                            <CollectionView.ItemTemplate>
+                                   <DataTemplate>
+                                          <HorizontalStackLayout Spacing="10"
+                                                        Padding="5">
+                                                 <CheckBox IsChecked="{Binding IsSelected}"/>
+                                                 <Label Text="{Binding Item.Name}"
+                                                               VerticalOptions="Center"/>
+                                          </HorizontalStackLayout>
+                                   </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                     </CollectionView>
+
+                     <!-- Кнопки -->
+                     <HorizontalStackLayout Spacing="10"
+                                   HorizontalOptions="Center"
+                                   Margin="0,20">
+                            <Button Text="Сохранить"
+                                          Clicked="OnSave"/>
+                            <Button Text="Отмена"
+                                          Clicked="OnCancel"/>
+                     </HorizontalStackLayout>
+              </VerticalStackLayout>
+       </ScrollView>
+</ContentPage>
